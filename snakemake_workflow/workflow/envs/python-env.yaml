@@ -1,6 +1,6 @@
 channels:
-        - bioconda
         - conda-forge
+        - bioconda
 
 dependencies:
         - jupyter=1.1.1
