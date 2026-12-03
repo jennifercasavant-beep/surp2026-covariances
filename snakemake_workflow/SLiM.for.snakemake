@@ -9,6 +9,9 @@ initialize() {
 	
 	// m1 mutation type: neutral
 	initializeMutationType("m1", 0.5, "f", 0.0);
+
+        // independent mutation events can share the same position by default
+        mutationStackPolicy="f";
 	
 	// g1 genomic element type: uses m1 for all mutations
 	initializeGenomicElementType("g1", m1, 1.0);
@@ -25,7 +28,7 @@ initialize() {
 }
 10*N early() { sim.addSubpopSplit("p1", N, p0); p1.setSelfingRate(S); sim.addSubpopSplit("p2", N, p0); p2.setSelfingRate(S); sim.addSubpopSplit("p3", N, p0); p3.setSelfingRate(S); sim.addSubpopSplit("p4", N, p0); p4.setSelfingRate(S); sim.addSubpopSplit("p5", N, p0); p5.setSelfingRate(S); sim.addSubpopSplit("p6", N, p0); p6.setSelfingRate(S); sim.addSubpopSplit("p7", N, p0); p7.setSelfingRate(S); sim.addSubpopSplit("p8", N, p0); p8.setSelfingRate(S); sim.addSubpopSplit("p9", N, p0); p9.setSelfingRate(S); sim.addSubpopSplit("p10", N, p0); p10.setSelfingRate(S); sim.addSubpopSplit("p11", N, p0); p11.setSelfingRate(S); sim.addSubpopSplit("p12", N, p0); p12.setSelfingRate(S);}
 
-10*N late() { mut = sim.mutationsOfType(m1); positions = mut.position; pos_str = paste(positions, sep=","); p0_freq = sim.mutationFrequencies(p0, mut); p0_str = paste(p0_freq, sep=","); pos_line = paste(paste0("pos_", sim.cycle, "_", sim_num, "s"), pos_str, sep=","); p0_line = paste(paste0("p0_", sim.cycle, "_", sim_num, "s"), p0_str, sep=","); filename = paste("mutation_freq_12repsim_", sim_num, ".csv", sep = ""); writeFile(filename, pos_line, append=T); writeFile(filename, p0_line, append=T); p0.setSubpopulationSize(0);}
+10*N late() { mut = sim.mutationsOfType(m1); positions = mut.position; pos_str = paste(positions, sep=","); p0_freq = sim.mutationFrequencies(p0, mut); p0_str = paste(p0_freq, sep=","); pos_line = paste(paste0("pos_", sim.cycle, "_", sim_num, "s"), pos_str, sep=","); p0_line = paste(paste0("p0_", sim.cycle, "_", sim_num, "s"), p0_str, sep=","); filename = paste("results/slim/mutation_freq_12repsim_", sim_num, ".csv", sep = ""); writeFile(filename, pos_line, append=T); writeFile(filename, p0_line, append=T); p0.setSubpopulationSize(0);}
 
 
 // output mutation frequencies at each pop
@@ -72,7 +75,7 @@ p10_line = paste(paste0("Ys", sim_num, "_", sim.cycle, "_p10"), p10_str, sep=","
 p11_line = paste(paste0("Ys", sim_num, "_", sim.cycle, "_p11"), p11_str, sep=",");
 p12_line = paste(paste0("Ys", sim_num, "_", sim.cycle, "_p12"), p12_str, sep=",");
 
-filename = paste("mutation_freq_12repsim_", sim_num, ".csv", sep = "");
+filename = paste("results/slim/mutation_freq_12repsim_", sim_num, ".csv", sep = "");
 writeFile(filename, pos_line, append=T);
 writeFile(filename, p1_line, append=T);
 writeFile(filename, p2_line, append=T); 

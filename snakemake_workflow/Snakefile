@@ -9,8 +9,8 @@ rule notebook:
 		"results/notebook/simulated_conv_corr_snakeflow.csv"
 	conda:
 		"workflow/envs/python-env.yaml"
-	notebook:
-		"workflow/notebooks/SLiM_sim_process.ipynb"
+	script:
+		"workflow/scripts/SLiM_sim_process.py"
 
 rule slim_sim:
 	output: 
